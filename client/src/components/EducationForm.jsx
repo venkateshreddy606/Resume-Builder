@@ -7,9 +7,9 @@ const EducationForm = ({ data, onChange }) => {
       institution: "",
       degree: "",
       field: "",
-      graduction_date: "",
+      graduation_date: "",
       description: "",
-      gpa: false,
+      gpa: "",
     };
 
     onChange([...data, newEducation]);
@@ -22,10 +22,12 @@ const EducationForm = ({ data, onChange }) => {
 
   const updateEducation = (index, field, value) => {
     const updated = data.map((item, i) =>
-      i === index ? { ...item, [field]: value } : item,
+      i === index ? { ...item, [field]: value } : item
     );
+
     onChange(updated);
   };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -33,8 +35,11 @@ const EducationForm = ({ data, onChange }) => {
           <h3 className="flex items-center gap-2 text-lg font-semibold text-gray-900">
             Education
           </h3>
-          <p className="text-sm text-gray-500">Add your Education details</p>
+          <p className="text-sm text-gray-500">
+            Add your Education details
+          </p>
         </div>
+
         <button
           onClick={addEducation}
           className="flex items-center gap-2 px-3 py-1 text-sm bg-green-100 text-green-700 rounded hover:bg-green-200 transition-colors"
@@ -48,7 +53,9 @@ const EducationForm = ({ data, onChange }) => {
         <div className="text-center py-8 text-gray-500">
           <GraduationCap className="w-12 h-12 mx-auto mb-3 text-gray-300" />
           <p>No education added yet.</p>
-          <p className="text-sm">Click "Add Education" to get started</p>
+          <p className="text-sm">
+            Click "Add Education" to get started
+          </p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -58,7 +65,8 @@ const EducationForm = ({ data, onChange }) => {
               className="p-4 border border-gray-200 rounded-lg space-y-3"
             >
               <div className="flex justify-between items-center">
-                <h4>Education #{index + 1}</h4> {/* ✅ FIXED */}
+                <h4>Education #{index + 1}</h4>
+
                 <button
                   onClick={() => removeEducation(index)}
                   className="text-red-500 hover:text-red-700 transition-colors"
@@ -71,7 +79,11 @@ const EducationForm = ({ data, onChange }) => {
                 <input
                   value={education.institution || ""}
                   onChange={(e) =>
-                    updateEducation(index, "institution", e.target.value)
+                    updateEducation(
+                      index,
+                      "institution",
+                      e.target.value
+                    )
                   }
                   type="text"
                   placeholder="Institution Name"
@@ -85,7 +97,7 @@ const EducationForm = ({ data, onChange }) => {
                   }
                   type="text"
                   placeholder="Degree"
-                  className="px-3 py-2 text-sm "
+                  className="px-3 py-2 text-sm"
                 />
 
                 <input
@@ -95,26 +107,31 @@ const EducationForm = ({ data, onChange }) => {
                   }
                   type="text"
                   placeholder="Field of Study"
-                  className="px-3 py-2 text-sm "
+                  className="px-3 py-2 text-sm"
                 />
 
                 <input
-                  value={education.graduction_date || ""}
+                  value={education.graduation_date || ""}
                   onChange={(e) =>
-                    updateEducation(index, "graduction_date", e.target.value)
+                    updateEducation(
+                      index,
+                      "graduation_date",
+                      e.target.value
+                    )
                   }
                   type="month"
-                  disabled={education.graduction_date}
-                  className="px-3 py-2 text-sm rounded-lg "
+                  className="px-3 py-2 text-sm rounded-lg"
                 />
               </div>
 
               <input
                 value={education.gpa || ""}
-                onChange={(e) => updateEducation(index, "gpa", e.target.value)}
+                onChange={(e) =>
+                  updateEducation(index, "gpa", e.target.value)
+                }
                 type="text"
-                placeholder="Gpa (Optional)"
-                className="px-3 py-2 text-sm "
+                placeholder="GPA (Optional)"
+                className="px-3 py-2 text-sm"
               />
             </div>
           ))}
